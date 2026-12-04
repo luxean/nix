@@ -1,0 +1,8 @@
+#!/bin/sh
+
+pattern='^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([^()]+\))?!?: [^[:space:]]'
+
+if ! sed -n '1p' "$1" | LC_ALL=C grep -Eq "$pattern"; then
+    printf '%s\n' 'Use a Conventional Commit, e.g. docs: document rebuild commands' >&2
+    exit 1
+fi
