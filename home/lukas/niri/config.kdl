@@ -1,0 +1,122 @@
+spawn-at-startup "wl-paste" "--watch" "clipvault" "store" "--ignore-pattern" "^<meta http-equiv="
+spawn-at-startup "wl-paste" "--type" "image" "--watch" "clipvault" "store"
+
+input {
+    workspace-auto-back-and-forth
+
+    keyboard {
+        xkb {
+            layout "us,sk"
+            variant ",qwerty"
+            options "caps:super"
+        }
+    }
+}
+
+workspace "1"
+workspace "2"
+workspace "3"
+workspace "4"
+workspace "5"
+workspace "6"
+workspace "music"
+workspace "productivity"
+
+window-rule {
+    match app-id="dropdown$"
+    open-floating true
+    default-window-height { proportion 0.5; }
+    default-column-width { proportion 0.75; }
+}
+
+recent-windows {
+    off
+}
+
+binds {
+    Mod+Shift+E { quit; }
+    Mod+Shift+Slash { show-hotkey-overlay; }
+    Mod+Ctrl+Q repeat=false { close-window; }
+
+    Mod+Left { focus-column-left; }
+    Mod+Down { focus-window-down; }
+    Mod+Up { focus-window-up; }
+    Mod+Right { focus-column-right; }
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+    Mod+L { focus-column-right; }
+
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Down  { move-window-down; }
+    Mod+Shift+Up    { move-window-up; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+H     { move-column-left; }
+    Mod+Shift+J     { move-window-down; }
+    Mod+Shift+K     { move-window-up; }
+    Mod+Shift+L     { move-column-right; }
+
+    Mod+1 { focus-column 1; }
+    Mod+2 { focus-column 2; }
+    Mod+3 { focus-column 3; }
+    Mod+4 { focus-column 4; }
+    Mod+5 { focus-column 5; }
+    Mod+6 { focus-column 6; }
+    Mod+7 { focus-column 7; }
+    Mod+8 { focus-column 8; }
+    Mod+9 { focus-column 9; }
+    Mod+Shift+1 { focus-workspace "1"; }
+    Mod+Shift+2 { focus-workspace "2"; }
+    Mod+Shift+3 { focus-workspace "3"; }
+    Mod+Shift+4 { focus-workspace "4"; }
+    Mod+Shift+5 { focus-workspace "5"; }
+    Mod+Shift+6 { focus-workspace "6"; }
+
+    Mod+Tab { focus-workspace-previous; }
+
+    Mod+Y { spawn-sh "niri msg action maximize-column && niri msg action focus-column-left && niri msg action maximize-column && sleep 0.03 && niri msg action focus-column-right"; }
+    Mod+U { spawn-sh "niri msg action maximize-column && niri msg action focus-column-right && niri msg action maximize-column && niri msg action focus-column-left"; }
+    Mod+F { maximize-column; }
+
+    Mod+Ctrl+Left { move-column-to-monitor-left; }
+    Mod+Ctrl+Down { move-column-to-monitor-down; }
+    Mod+Ctrl+Up { move-column-to-monitor-up; }
+    Mod+Ctrl+Right { move-column-to-monitor-right; }
+
+    Mod+Shift+Ctrl+Alt+Left { move-workspace-to-monitor-left; }
+    Mod+Shift+Ctrl+Alt+Down { move-workspace-to-monitor-down; }
+    Mod+Shift+Ctrl+Alt+Up { move-workspace-to-monitor-up; }
+    Mod+Shift+Ctrl+Alt+Right { move-workspace-to-monitor-right; }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.02+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.02-"; }
+    XF86AudioMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+
+    XF86AudioPlay allow-when-locked=true { spawn-sh "playerctl --ignore-player=firefox play-pause"; }
+    XF86AudioStop allow-when-locked=true { spawn-sh "playerctl --all-players stop"; }
+    XF86AudioPrev allow-when-locked=true { spawn-sh "playerctl previous"; }
+    XF86AudioNext allow-when-locked=true { spawn-sh "playerctl next"; }
+
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+
+    Print { screenshot; }
+    Mod+Shift+Print { screenshot-screen; }
+    Mod+Print { screenshot-window; }
+
+    Mod+T { spawn "foot"; }
+    Mod+E { spawn "foot" "-e" "yazi"; }
+    Mod+R { spawn "foot" "--app-id=dropdown"; }
+    Mod+D { spawn-sh "pkill fuzzel || fuzzel"; }
+    Mod+G { spawn-sh "pkill fuzzel || niri-quicksearch"; }
+    Mod+V { spawn-sh "pkill fuzzel || { clipvault list | fuzzel --dmenu --with-nth 2 | clipvault get | wl-copy; }"; }
+    Mod+O { toggle-overview; }
+
+    Mod+S { focus-workspace "music"; }
+    Mod+P { focus-workspace "productivity"; }
+
+    Mod+Space { switch-layout "next"; }
+}

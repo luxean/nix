@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "clipvault": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1784979413,
+        "narHash": "sha256-3KXb+IWthxWm6WsI/EiXOatDZ0Z76fMGL96ZNeRrYSQ=",
+        "owner": "Rolv-Apneseth",
+        "repo": "clipvault",
+        "rev": "275fc8b8bc39a859d81b252a221e225ea32cca89",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Rolv-Apneseth",
+        "ref": "v1.3.0",
+        "repo": "clipvault",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -60,6 +77,7 @@
     },
     "root": {
       "inputs": {
+        "clipvault": "clipvault",
         "disko": "disko",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs"

@@ -1,12 +1,8 @@
-{ osConfig, pkgs, ... }:
+{ pkgs, ... }:
 
-let
-  niriDefaults = pkgs.runCommand "niri-default-config.kdl" { } ''
-    sed '/spawn "swaylock"/d' \
-      "${osConfig.programs.niri.package.doc}/share/doc/niri/default-config.kdl" > "$out"
-  '';
-in
 {
+  imports = [ ./niri ];
+
   home.username = "lukas";
   home.homeDirectory = "/home/lukas";
 
@@ -14,14 +10,6 @@ in
   programs.zsh.enable = true;
   programs.foot.enable = true;
   programs.fuzzel.enable = true;
-
-  xdg.configFile."niri/config.kdl".text = ''
-    include "${niriDefaults}"
-
-    binds {
-      Mod+T hotkey-overlay-title="Open Terminal (Foot)" { spawn "foot"; }
-    }
-  '';
 
   home.packages = with pkgs; [
     brightnessctl

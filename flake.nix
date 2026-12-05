@@ -11,9 +11,13 @@
       url = "github:nix-community/disko/v1.13.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    clipvault = {
+      url = "github:Rolv-Apneseth/clipvault/v1.3.0";
+      flake = false;
+    };
   };
 
-  outputs = { nixpkgs, home-manager, disko, ... }:
+  outputs = { nixpkgs, home-manager, disko, clipvault, ... }:
     let
       mkLaptop = hostModules: nixpkgs.lib.nixosSystem {
         modules = hostModules ++ [
@@ -22,6 +26,7 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
+            home-manager.extraSpecialArgs = { inherit clipvault; };
             home-manager.users.lukas = import ./home/lukas/home.nix;
           }
         ];
