@@ -1,6 +1,7 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
+  cacheHome = config.home-manager.users.lukas.xdg.cacheHome;
   steamLibrary = "/games/Steam";
 in
 {
@@ -49,11 +50,13 @@ in
   };
 
   home-manager.users.lukas = { config, ... }: {
+    xdg.enable = true;
     xdg.dataFile."Steam/steamapps".source =
       config.lib.file.mkOutOfStoreSymlink "${steamLibrary}/steamapps";
   };
 
   systemd.tmpfiles.rules = [
+    "v ${cacheHome} 0700 lukas users -"
     "d /games 0755 lukas users -"
     "d ${steamLibrary} 0755 lukas users -"
     "d ${steamLibrary}/steamapps 0755 lukas users -"
