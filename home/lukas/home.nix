@@ -111,6 +111,7 @@ in
   home.packages = with pkgs; [
     brightnessctl
     gh
+    mpv
     nerd-fonts.jetbrains-mono
     nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.codex
     playerctl
