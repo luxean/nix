@@ -27,6 +27,34 @@ in
   programs.git.enable = true;
   programs.zsh.enable = true;
 
+  programs.starship = {
+    enable = true;
+    enableZshIntegration = true;
+    settings = {
+      "$schema" = "https://starship.rs/config-schema.json";
+      add_newline = true;
+      format = "$directory$git_branch\n$character";
+      right_format = "$git_status";
+      palette = "catppuccin_mocha";
+
+      directory = {
+        style = "bold lavender";
+        truncation_length = 5;
+        truncate_to_repo = false;
+        truncation_symbol = ".../";
+      };
+
+      git_branch.style = "bold mauve";
+
+      palettes.catppuccin_mocha = {
+        lavender = "#b4befe";
+        mauve = "#cba6f7";
+        green = "#a6e3a1";
+        red = "#f38ba8";
+      };
+    };
+  };
+
   programs.fuzzel = {
     enable = true;
     settings.colors = {
