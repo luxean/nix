@@ -45,6 +45,7 @@ in
   xdg.configFile."niri/config.kdl".text = ''
     include "${niriDefaults}"
     ${builtins.readFile ./config.kdl}
+    include "${./hosts/${osConfig.networking.hostName}.kdl}"
   '';
 
   home.packages = [
