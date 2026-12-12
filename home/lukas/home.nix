@@ -1,4 +1,4 @@
-{ nixpkgs-unstable, pkgs, ... }:
+{ config, nixpkgs-unstable, pkgs, ... }:
 
 let
   footMocha = pkgs.fetchurl {
@@ -26,6 +26,11 @@ in
 
   home.username = "lukas";
   home.homeDirectory = "/home/lukas";
+
+  xdg.userDirs = {
+    enable = true;
+    download = "${config.home.homeDirectory}/downloads";
+  };
 
   fonts.fontconfig.enable = true;
 
