@@ -51,7 +51,6 @@ in
   home.packages = [
     clipvaultPackage
     pkgs.wl-clipboard
-    pkgs.yazi
     quicksearch
   ];
 }
