@@ -57,6 +57,7 @@ in
           xkb_compat { include "complete" };
           xkb_symbols {
               include "pc+us+sk(qwerty):2+inet(evdev)+capslock(super)"
+              replace key <DELE> { type = "ONE_LEVEL", [ Home ] };
               replace key <LSGT> { type = "ONE_LEVEL", [ Shift_L ] };
               modifier_map Shift { <LSGT> };
           };
