@@ -1,6 +1,22 @@
 spawn-at-startup "wl-paste" "--watch" "clipvault" "store" "--ignore-pattern" "^<meta http-equiv="
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "clipvault" "store"
 
+prefer-no-csd
+
+layout {
+    gaps 8
+
+    focus-ring {
+        width 1.5
+        active-color "#b4befe"
+        inactive-color "#6c7086"
+    }
+}
+
+animations {
+    off
+}
+
 input {
     workspace-auto-back-and-forth
 
@@ -21,6 +37,11 @@ workspace "5"
 workspace "6"
 workspace "music"
 workspace "productivity"
+
+window-rule {
+    geometry-corner-radius 5
+    clip-to-geometry true
+}
 
 window-rule {
     match app-id="dropdown$"

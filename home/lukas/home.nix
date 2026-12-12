@@ -26,11 +26,28 @@ in
 
   programs.git.enable = true;
   programs.zsh.enable = true;
-  programs.fuzzel.enable = true;
+
+  programs.fuzzel = {
+    enable = true;
+    settings.colors = {
+      background = "1e1e2edd";
+      text = "cdd6f4ff";
+      prompt = "bac2deff";
+      placeholder = "7f849cff";
+      input = "cdd6f4ff";
+      match = "b4befeff";
+      selection = "585b70ff";
+      selection-text = "cdd6f4ff";
+      selection-match = "b4befeff";
+      counter = "7f849cff";
+      border = "b4befeff";
+    };
+  };
 
   programs.foot = {
     enable = true;
     settings.main = {
+      font = "monospace:size=12";
       include = "${footMocha}";
       initial-color-theme = "dark";
     };
