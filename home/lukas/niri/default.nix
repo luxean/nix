@@ -11,6 +11,8 @@ let
     version = (pkgs.lib.importTOML "${clipvault}/Cargo.toml").package.version;
     src = clipvault;
     cargoLock.lockFile = "${clipvault}/Cargo.lock";
+    nativeBuildInputs = [ pkgs.pkg-config ];
+    buildInputs = [ pkgs.sqlite ];
 
     preCheck = ''
       export HOME="$TMPDIR/home"
