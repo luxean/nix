@@ -37,5 +37,18 @@
   services.libinput.enable = true;
   services.upower.enable = true;
 
+  environment.etc."codex/config.toml".text = ''
+    [features]
+    tui_extensions_statusline = true
+
+    [tui]
+    status_line = ["context-used", "five-hour-limit", "weekly-limit", "model-with-reasoning", "current-dir", "thread-name"]
+    status_line_provider = { server = "codex-statusline", tool = "statusline" }
+
+    [mcp_servers.codex-statusline]
+    command = "${pkgs.python3}/bin/python3"
+    args = ["${./codex-statusline.py}"]
+  '';
+
   environment.systemPackages = [ pkgs.git ];
 }
