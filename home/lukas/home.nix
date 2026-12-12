@@ -31,6 +31,7 @@ in
   xdg.userDirs = {
     enable = true;
     download = "${config.home.homeDirectory}/downloads";
+    music = "${config.home.homeDirectory}/music";
   };
 
   fonts.fontconfig.enable = true;
