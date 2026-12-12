@@ -19,7 +19,10 @@ let
   };
 in
 {
-  imports = [ ./niri ];
+  imports = [
+    ./niri
+    ./zed
+  ];
 
   home.username = "lukas";
   home.homeDirectory = "/home/lukas";

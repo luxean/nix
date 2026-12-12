@@ -22,11 +22,12 @@ let
 
   quicksearch = pkgs.writeShellApplication {
     name = "niri-quicksearch";
-    runtimeInputs = [ config.programs.fuzzel.package ] ++ (with pkgs; [
-      fd
-      xdg-utils
-      zed-editor
-    ]);
+    runtimeInputs = [
+      config.programs.fuzzel.package
+      config.programs.zed-editor.package
+      pkgs.fd
+      pkgs.xdg-utils
+    ];
     text = ''
       cd "$HOME"
       target=$(fd --hidden --ignore-file ${./quicksearch-fdignore} . | fuzzel --dmenu --width 120) || exit 0
