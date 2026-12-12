@@ -4,6 +4,11 @@ spawn-at-startup "wl-paste" "--type" "image" "--watch" "clipvault" "store"
 input {
     workspace-auto-back-and-forth
 
+    mouse {
+        accel-profile "flat"
+        accel-speed -0.5
+    }
+
     keyboard {
         xkb {
             layout "us,sk"
