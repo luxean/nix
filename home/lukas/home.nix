@@ -20,6 +20,7 @@ let
 in
 {
   imports = [
+    ./music.nix
     ./niri
     ./zed
   ];
