@@ -115,6 +115,7 @@ in
     nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.codex
     playerctl
     ripgrep
+    spotify
     fd
     vesktop
   ];
