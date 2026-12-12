@@ -85,6 +85,7 @@ in
 
   programs.firefox = {
     enable = true;
+    policies.DefaultDownloadDirectory = "\${home}/downloads";
     policies.ExtensionSettings."{8446b178-c865-4f5c-8ccc-1d7887811ae3}" = {
       installation_mode = "normal_installed";
       install_url = "file://${firefoxMochaLavender}";
