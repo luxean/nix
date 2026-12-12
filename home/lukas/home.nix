@@ -24,6 +24,8 @@ in
   home.username = "lukas";
   home.homeDirectory = "/home/lukas";
 
+  fonts.fontconfig.enable = true;
+
   programs.git.enable = true;
   programs.zsh.enable = true;
 
@@ -75,7 +77,7 @@ in
   programs.foot = {
     enable = true;
     settings.main = {
-      font = "monospace:size=12";
+      font = "JetBrainsMonoNL Nerd Font Mono:size=12";
       include = "${footMocha}";
       initial-color-theme = "dark";
     };
@@ -101,6 +103,7 @@ in
 
   home.packages = with pkgs; [
     brightnessctl
+    nerd-fonts.jetbrains-mono
     nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.codex
     playerctl
     ripgrep
