@@ -48,6 +48,21 @@ in
     include "${./hosts/${osConfig.networking.hostName}.kdl}"
   '';
 
+  xdg.configFile."niri/selenite-keymap.xkb" = pkgs.lib.mkIf (osConfig.networking.hostName == "selenite") {
+    text = ''
+      xkb_keymap {
+          xkb_keycodes { include "evdev+aliases(qwerty)" };
+          xkb_types { include "complete" };
+          xkb_compat { include "complete" };
+          xkb_symbols {
+              include "pc+us+sk(qwerty):2+inet(evdev)+capslock(super)"
+              replace key <LSGT> { type = "ONE_LEVEL", [ Shift_L ] };
+              modifier_map Shift { <LSGT> };
+          };
+      };
+    '';
+  };
+
   home.packages = [
     clipvaultPackage
     pkgs.wl-clipboard

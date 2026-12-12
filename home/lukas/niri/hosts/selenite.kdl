@@ -1,4 +1,10 @@
 input {
+    keyboard {
+        xkb {
+            file "~/.config/niri/selenite-keymap.xkb"
+        }
+    }
+
     mouse {
         accel-profile "flat"
         accel-speed -0.5
