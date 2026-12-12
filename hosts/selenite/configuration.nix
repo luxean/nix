@@ -1,3 +1,8 @@
+{ pkgs, ... }:
+
+let
+  steamLibrary = "/games/Steam";
+in
 {
   imports = [
     ./disko.nix
@@ -9,7 +14,7 @@
 
   boot.loader.limine.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.initrd.systemd.enable = true;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.kernelModules = [ "nvidia_drm" ];
 
   services.xserver.videoDrivers = [ "nvidia" ];
@@ -34,7 +39,25 @@
   };
   services.upower.criticalPowerAction = "PowerOff";
 
-  systemd.tmpfiles.rules = [ "d /games 0755 lukas users -" ];
+  environment.systemPackages = [ pkgs.xwayland-satellite ];
+
+  programs.steam = {
+    enable = true;
+    package = pkgs.steam.override {
+      extraEnv.PRESSURE_VESSEL_FILESYSTEMS_RW = steamLibrary;
+    };
+  };
+
+  home-manager.users.lukas = { config, ... }: {
+    xdg.dataFile."Steam/steamapps".source =
+      config.lib.file.mkOutOfStoreSymlink "${steamLibrary}/steamapps";
+  };
+
+  systemd.tmpfiles.rules = [
+    "d /games 0755 lukas users -"
+    "d ${steamLibrary} 0755 lukas users -"
+    "d ${steamLibrary}/steamapps 0755 lukas users -"
+  ];
 
   # Compatibility defaults for this installation; do not bump on upgrades.
   system.stateVersion = "26.05";
