@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ nixpkgs-unstable, pkgs, ... }:
 
 {
   imports = [ ./niri ];
@@ -13,7 +13,7 @@
 
   home.packages = with pkgs; [
     brightnessctl
-    codex
+    nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.codex
     firefox
     playerctl
     ripgrep

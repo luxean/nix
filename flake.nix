@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -17,7 +18,7 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, disko, clipvault, ... }:
+  outputs = { nixpkgs, nixpkgs-unstable, home-manager, disko, clipvault, ... }:
     let
       mkLaptop = hostModules: nixpkgs.lib.nixosSystem {
         modules = hostModules ++ [
@@ -26,7 +27,7 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit clipvault; };
+            home-manager.extraSpecialArgs = { inherit clipvault nixpkgs-unstable; };
             home-manager.users.lukas = import ./home/lukas/home.nix;
           }
         ];
