@@ -1,5 +1,7 @@
 Do not update README.md unless asked.
 
+Write hostnames in lowercase.
+
 ## Comments and documentation
 - Prefer self-explanatory code over explanatory comments
 - Only write comments that add information the code cannot easily express
