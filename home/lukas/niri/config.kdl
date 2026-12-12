@@ -41,6 +41,7 @@ workspace "productivity"
 window-rule {
     geometry-corner-radius 5
     clip-to-geometry true
+    open-maximized true
 }
 
 window-rule {
