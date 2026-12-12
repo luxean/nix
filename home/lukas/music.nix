@@ -3,6 +3,7 @@
 let
   musicDirectory = config.xdg.userDirs.music;
   queueDirectory = "music-queues";
+  queueNamePattern = "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,31}$";
   lastfmConfig = "${config.xdg.configHome}/music/lastfm.conf";
 
   mpdStart = pkgs.writeShellScript "music-mpd-start" ''
@@ -65,14 +66,17 @@ let
           for directory in ${lib.escapeShellArg "${config.xdg.stateHome}/${queueDirectory}"}/*/; do
             [[ -d "$directory" ]] || continue
             directory="''${directory%/}"
-            printf '%s\n' "''${directory##*/}"
+            queue="''${directory##*/}"
+            if [[ "$queue" =~ ${queueNamePattern} ]]; then
+              printf '%s\n' "$queue"
+            fi
           done
           exit 0
           ;;
       esac
 
       queue="''${1-main}"
-      if [[ ! "$queue" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,31}$ ]]; then
+      if [[ ! "$queue" =~ ${queueNamePattern} ]]; then
         printf 'Use a queue name of 1–32 letters, digits, hyphens, or underscores, starting with a letter or digit.\n' >&2
         exit 2
       fi
@@ -90,9 +94,91 @@ let
       exec rmpc --address "$XDG_RUNTIME_DIR/music-$queue/mpd.sock" "$@"
     '';
   };
+
+  musicMenu = pkgs.writeShellApplication {
+    name = "music-menu";
+    runtimeInputs = [
+      config.programs.foot.package
+      config.programs.fuzzel.package
+      pkgs.mpc
+      pkgs.systemd
+      music
+    ];
+    text = ''
+      pick() {
+        fuzzel --dmenu --index --only-match --minimal-lines --width 72 --prompt "$1"
+      }
+
+      queues=(main)
+      while IFS= read -r queue; do
+        if [[ "$queue" != main ]]; then
+          queues+=("$queue")
+        fi
+      done < <(music --list)
+
+      entries=()
+      active_queues=()
+      active_entries=()
+      for queue in "''${queues[@]}"; do
+        socket="$XDG_RUNTIME_DIR/music-$queue/mpd.sock"
+        entry="$queue · Stopped"
+        if [[ -S "$socket" ]] && state=$(mpc --host "$socket" status '%state%' 2>/dev/null); then
+          entry="$queue · Idle"
+          case "$state" in
+            playing) entry="$queue · Playing" ;;
+            paused) entry="$queue · Paused" ;;
+          esac
+          if track=$(mpc --host "$socket" --format '[[%artist% — ]%title%]|[%file%]' current 2>/dev/null) && [[ -n "$track" ]]; then
+            entry+=" · ''${track//[[:cntrl:]]/ }"
+          fi
+          active_queues+=("$queue")
+          active_entries+=("$entry")
+        fi
+        entries+=("$entry")
+      done
+
+      new_index="''${#entries[@]}"
+      entries+=("New queue…")
+      stop_index="''${#entries[@]}"
+      if (( ''${#active_queues[@]} > 0 )); then
+        entries+=("Stop queue…")
+      fi
+
+      selection=$(printf '%s\n' "''${entries[@]}" | pick 'Music › ') || exit 0
+      case "$selection" in
+        "$new_index")
+          prompt='New queue name › '
+          while true; do
+            queue=$(fuzzel --dmenu --width 72 --prompt-only "$prompt" </dev/null) || exit 0
+            if [[ "$queue" =~ ${queueNamePattern} ]]; then
+              break
+            fi
+            prompt='Use 1–32 letters or digits, with hyphens or underscores › '
+          done
+          ;;
+        "$stop_index")
+          selection=$(printf '%s\n' "''${active_entries[@]}" | pick 'Stop queue › ') || exit 0
+          exec systemctl --user stop "music-mpd@''${active_queues[selection]}.service"
+          ;;
+        *)
+          queue="''${queues[selection]}"
+          ;;
+      esac
+
+      exec foot --title "Music · $queue" music "$queue"
+    '';
+  };
 in
 {
   home.packages = [ music ];
+
+  xdg.desktopEntries.music = {
+    name = "Music";
+    comment = "Open and manage local music queues";
+    exec = lib.getExe musicMenu;
+    icon = "multimedia-audio-player";
+    categories = [ "AudioVideo" "Audio" "Player" ];
+  };
 
   programs.rmpc = {
     enable = true;
