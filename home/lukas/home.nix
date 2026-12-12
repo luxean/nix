@@ -30,7 +30,10 @@ in
   fonts.fontconfig.enable = true;
 
   programs.git.enable = true;
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    shellAliases.z = "zeditor";
+  };
 
   programs.starship = {
     enable = true;
