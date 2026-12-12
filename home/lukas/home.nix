@@ -32,6 +32,10 @@ in
     download = "${config.home.homeDirectory}/downloads";
   };
 
+  systemd.user.tmpfiles.rules = [
+    "L %h/.trash - - - - ${config.xdg.dataHome}/Trash"
+  ];
+
   fonts.fontconfig.enable = true;
 
   gtk = {
