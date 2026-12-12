@@ -18,6 +18,7 @@
     playerctl
     ripgrep
     fd
+    vesktop
   ];
 
   # Home Manager's compatibility baseline; do not bump on routine upgrades.
