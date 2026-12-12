@@ -29,6 +29,11 @@ in
 
   fonts.fontconfig.enable = true;
 
+  gtk = {
+    enable = true;
+    colorScheme = "dark";
+  };
+
   programs.git.enable = true;
   programs.zsh = {
     enable = true;
