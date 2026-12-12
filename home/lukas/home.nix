@@ -117,6 +117,7 @@ in
     ripgrep
     spotify
     fd
+    transmission_4-gtk
     vesktop
   ];
 
