@@ -116,6 +116,7 @@ in
     playerctl
     ripgrep
     fd
+    transmission_4-gtk
     vesktop
   ];
 
