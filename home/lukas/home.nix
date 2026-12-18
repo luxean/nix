@@ -17,6 +17,16 @@ let
     rev = "38c08d8eb9ea0d28c8c911a249a08f27ba2151ac";
     hash = "sha256-lITDt1QvL54u6gbJiGixPyP6lk72f3rkiNPDrUg6G8I=";
   };
+
+  spotifyWayland = pkgs.symlinkJoin {
+    name = "spotify-wayland-${pkgs.spotify.version}";
+    paths = [ pkgs.spotify ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram "$out/bin/spotify" --add-flags --ozone-platform=wayland
+    '';
+    inherit (pkgs.spotify) meta;
+  };
 in
 {
   imports = [
@@ -171,7 +181,7 @@ in
     nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.codex
     playerctl
     ripgrep
-    spotify
+    spotifyWayland
     fd
     transmission_4-gtk
     vesktop
