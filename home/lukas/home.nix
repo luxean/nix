@@ -22,6 +22,8 @@ let
     name = "spotify-wayland-${pkgs.spotify.version}";
     paths = [ pkgs.spotify ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
+    # Spotify can pick XWayland even in a Wayland session when DISPLAY is set.
+    # https://github.com/NixOS/nixpkgs/issues/531950
     postBuild = ''
       wrapProgram "$out/bin/spotify" --add-flags --ozone-platform=wayland
     '';
