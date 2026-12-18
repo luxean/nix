@@ -12,6 +12,7 @@ in
 
   networking.hostName = "selenite";
   services.greetd.enable = false;
+  users.users.lukas.linger = true;
 
   boot.loader.limine.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
