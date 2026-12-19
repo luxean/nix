@@ -32,6 +32,7 @@ let
 in
 {
   imports = [
+    ./bump.nix
     ./niri
     ./zed
   ];
