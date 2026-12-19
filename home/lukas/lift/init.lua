@@ -7,7 +7,7 @@ local function context(key, name)
     bind("Super+Shift+" .. key, action.move_to_context(name))
 end
 
-context("A", "main")
+context("A", "a")
 context("W", "w")
 context("D", "d")
 context("C", "c")
