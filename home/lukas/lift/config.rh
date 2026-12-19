@@ -2,10 +2,10 @@ input {
     profiles {
         desktop {
             keyboard {
-                rules liftwm
+                rules lift
                 layout us,sk
                 variant ,qwerty
-                options caps:super,grp:win_space_toggle,liftwm:selenite
+                options caps:super,grp:win_space_toggle,lift:selenite
             }
         }
         mouse {

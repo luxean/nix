@@ -51,7 +51,7 @@ in
   };
 
   home-manager.users.lukas = { config, ... }: {
-    imports = [ ../../home/lukas/liftwm ];
+    imports = [ ../../home/lukas/lift ];
 
     xdg.enable = true;
     xdg.dataFile."Steam/steamapps".source =

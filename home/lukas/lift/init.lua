@@ -1,4 +1,4 @@
-local wm = require("liftwm")
+local wm = require("lift")
 local bind, action = wm.bind, wm.action
 
 wm.context("main")
@@ -60,9 +60,9 @@ run("Super+V", toggle .. [[{
     printf '%s\n' "$entry" | clipvault get | wl-copy
 }]])
 
-run("Print", "liftwm-screenshot region")
-run("Super+Print", "liftwm-screenshot window")
-run("Super+Shift+Print", "liftwm-screenshot screen")
+run("Print", "lift-screenshot region")
+run("Super+Print", "lift-screenshot window")
+run("Super+Shift+Print", "lift-screenshot screen")
 
 run("XF86AudioRaiseVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02+")
 run("XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02-")

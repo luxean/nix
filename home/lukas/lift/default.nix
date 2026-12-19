@@ -2,7 +2,7 @@
 
 let
   screenshot = pkgs.writeShellApplication {
-    name = "liftwm-screenshot";
+    name = "lift-screenshot";
     runtimeInputs = [
       pkgs.coreutils
       pkgs.grim
@@ -17,8 +17,8 @@ let
           args=(-g "$geometry")
           ;;
         window)
-          [[ -n "''${LIFTWM_FOCUSED_GEOMETRY:-}" ]] || exit 0
-          args=(-g "$LIFTWM_FOCUSED_GEOMETRY")
+          [[ -n "''${LIFT_FOCUSED_GEOMETRY:-}" ]] || exit 0
+          args=(-g "$LIFT_FOCUSED_GEOMETRY")
           ;;
         screen) ;;
         *) exit 1 ;;
@@ -39,14 +39,14 @@ in
   ];
 
   xdg.configFile = {
-    "liftwm/init.lua".source = ./init.lua;
+    "lift/init.lua".source = ./init.lua;
     "river/config.rh".source = ./config.rh;
-    "xkb/rules/liftwm".text = ''
+    "xkb/rules/lift".text = ''
       ! include %S/evdev
       ! option = symbols
-        liftwm:selenite = +liftwm(selenite):all
+        lift:selenite = +lift(selenite):all
     '';
-    "xkb/symbols/liftwm".text = ''
+    "xkb/symbols/lift".text = ''
       partial modifier_keys
       xkb_symbols "selenite" {
           replace key <DELE> { type = "ONE_LEVEL", [ Home ] };

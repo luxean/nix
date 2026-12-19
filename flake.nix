@@ -12,7 +12,7 @@
       url = "github:nix-community/disko/v1.13.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    liftwm = {
+    lift = {
       url = "github:luxean/liftwm";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -22,7 +22,7 @@
     };
   };
 
-  outputs = { nixpkgs, nixpkgs-unstable, home-manager, disko, liftwm, clipvault, ... }:
+  outputs = { nixpkgs, nixpkgs-unstable, home-manager, disko, lift, clipvault, ... }:
     let
       mkLaptop = hostModules: nixpkgs.lib.nixosSystem {
         modules = hostModules ++ [
@@ -41,7 +41,7 @@
         selenite = mkLaptop [
           ./hosts/selenite/configuration.nix
           disko.nixosModules.disko
-          liftwm.nixosModules.default
+          lift.nixosModules.default
         ];
         onyx = mkLaptop [ ./hosts/onyx/configuration.nix ];
       };
