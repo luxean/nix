@@ -37,6 +37,8 @@
         ];
       };
     in {
+      checks.x86_64-linux.lift = lift.packages.x86_64-linux.lift;
+
       nixosConfigurations = {
         selenite = mkLaptop [
           ./hosts/selenite/configuration.nix
