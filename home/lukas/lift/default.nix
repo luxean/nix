@@ -1,6 +1,17 @@
 { pkgs, ... }:
 
 let
+  # Kanshi 1.9 only globs make/model/serial and keeps a matching profile
+  # even when a different monitor now matches its wildcard.
+  kanshi = pkgs.kanshi.overrideAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace main.c \
+        --replace-fail 'strcmp(output->name, head->name)' 'fnmatch(output->name, head->name, 0)' \
+        --replace-fail 'wl_list_remove(&head->link);' 'head->state->current_profile = NULL; wl_list_remove(&head->link);' \
+        --replace-fail 'wl_list_insert(&state->heads, &head->link);' 'state->current_profile = NULL; wl_list_insert(&state->heads, &head->link);'
+    '';
+  });
+
   screenshot = pkgs.writeShellApplication {
     name = "lift-screenshot";
     runtimeInputs = [
@@ -34,7 +45,7 @@ let
 in
 {
   home.packages = [
-    pkgs.kanshi
+    kanshi
     pkgs.river-channel
     screenshot
   ];
