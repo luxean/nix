@@ -1,0 +1,23 @@
+input {
+    profiles {
+        desktop {
+            keyboard {
+                rules lift
+                layout us,sk
+                variant ,qwerty
+                options caps:super,grp:win_space_toggle,lift:selenite
+            }
+        }
+        mouse {
+            libinput {
+                accel_profile flat
+                accel_speed -0.5
+            }
+        }
+    }
+
+    rules [
+        type, keyboard, desktop
+        type, pointer, name, *Mouse*, mouse
+    ]
+}

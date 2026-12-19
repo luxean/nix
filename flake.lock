@@ -59,6 +59,26 @@
         "type": "github"
       }
     },
+    "lift": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797693122,
+        "narHash": "sha256-sbPrfkllh15NWVgGidwV1mzBcprnD8hGlsRG+IUCxqc=",
+        "owner": "luxean",
+        "repo": "liftwm",
+        "rev": "5b5d05e55b395d31e7a84b435ce1b0af9817663b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "luxean",
+        "repo": "liftwm",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796288735,
@@ -96,6 +116,7 @@
         "clipvault": "clipvault",
         "disko": "disko",
         "home-manager": "home-manager",
+        "lift": "lift",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable"
       }

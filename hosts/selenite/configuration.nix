@@ -51,6 +51,8 @@ in
   };
 
   home-manager.users.lukas = { config, ... }: {
+    imports = [ ../../home/lukas/lift ];
+
     xdg.enable = true;
     xdg.dataFile."Steam/steamapps".source =
       config.lib.file.mkOutOfStoreSymlink "${steamLibrary}/steamapps";
