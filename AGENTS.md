@@ -15,3 +15,5 @@ Write hostnames in lowercase.
 For implementation tasks, reuse the worktree assigned to the task or create a dedicated one. When creating a task branch, fetch `origin` first and start from `origin/main` unless another base is specified.
 
 Implement the change, run the relevant checks, and commit the changes. Push the task branch to `origin`, open a PR targeting `main`, and return the PR URL with the check results.
+
+The `nix-clean-merged-worktrees` timer removes clean worktrees after their PRs merge. Run `nix-clean-merged-worktrees` to preview the next cleanup.

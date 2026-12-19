@@ -33,6 +33,7 @@ in
 {
   imports = [
     ./niri
+    ./worktrees
     ./zed
   ];
 
