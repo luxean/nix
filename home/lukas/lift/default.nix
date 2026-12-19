@@ -34,11 +34,13 @@ let
 in
 {
   home.packages = [
+    pkgs.kanshi
     pkgs.river-channel
     screenshot
   ];
 
   xdg.configFile = {
+    "kanshi/config".source = ./kanshi.conf;
     "lift/init.lua".source = ./init.lua;
     "river/config.rh".source = ./config.rh;
     "xkb/rules/lift".text = ''

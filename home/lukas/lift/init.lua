@@ -13,6 +13,7 @@ wm.config({
 })
 
 wm.spawn_once("exec channel")
+wm.spawn_once("exec kanshi")
 wm.spawn_once("exec wl-paste --watch clipvault store --ignore-pattern '^<meta http-equiv='")
 wm.spawn_once("exec wl-paste --type image --watch clipvault store")
 
