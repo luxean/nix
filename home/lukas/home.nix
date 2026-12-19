@@ -95,6 +95,10 @@ in
   programs.git.enable = true;
   programs.zsh = {
     enable = true;
+    history = {
+      size = 100000;
+      save = 100000;
+    };
     shellAliases.z = "zeditor";
   };
 
