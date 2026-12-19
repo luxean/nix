@@ -1,0 +1,39 @@
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+(
+    ignore_leading_the: true,
+    keybinds: (
+        global: {
+            "8": SwitchToTab("Tracks"),
+        },
+        queue: {
+            "Sa": SortByColumn(1),
+            "St": SortByColumn(2),
+            "Sb": SortByColumn(3),
+            "Sd": SortByColumn(4),
+        },
+    ),
+    tabs: [
+        (name: "Queue", pane: Split(
+            direction: Horizontal,
+            panes: [
+                (size: "35%", pane: Pane(AlbumArt)),
+                (size: "65%", pane: Split(
+                    direction: Vertical,
+                    panes: [
+                        (size: "1", pane: Pane(QueueHeader())),
+                        (size: "100%", pane: Pane(Queue)),
+                    ],
+                )),
+            ],
+        )),
+        (name: "Directories", pane: Pane(Directories)),
+        (name: "Artists", pane: Pane(Artists)),
+        (name: "Album Artists", pane: Pane(AlbumArtists)),
+        (name: "Albums", pane: Pane(Albums)),
+        (name: "Playlists", pane: Pane(Playlists)),
+        (name: "Search", pane: Pane(Search)),
+        (name: "Tracks", pane: Pane(Browser(root_tag: "title"))),
+    ],
+)

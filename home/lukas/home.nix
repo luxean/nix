@@ -32,6 +32,7 @@ let
 in
 {
   imports = [
+    ./music.nix
     ./niri
     ./zed
   ];
@@ -44,6 +45,7 @@ in
     desktop = config.home.homeDirectory;
     documents = config.home.homeDirectory;
     download = "${config.home.homeDirectory}/downloads";
+    music = "${config.home.homeDirectory}/music";
   };
 
   home.activation.setupTrash = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
