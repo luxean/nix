@@ -15,6 +15,8 @@ context("S", "music")
 
 wm.config({
     binding_layout = 0,
+    mouse_accel_profile = "flat",
+    mouse_sensitivity = -0.5,
     inner_gap = 8,
     outer_gap = 8,
     border_width = 2,
