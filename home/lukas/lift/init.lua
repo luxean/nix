@@ -17,15 +17,17 @@ wm.config({
     binding_layout = 0,
     mouse_accel_profile = "flat",
     mouse_sensitivity = -0.5,
-    inner_gap = 8,
-    outer_gap = 8,
-    border_width = 2,
+    inner_gap = 0,
+    outer_gap = 0,
+    border_width = 1,
+    smart_borders = true,
+    focus_stripe = 2,
     border_active = "#b4befe",
     border_inactive = "#6c7086",
 })
 
 wm.spawn_once("dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY && exec lift-unlock-keyring")
-wm.spawn_once("exec channel")
+wm.spawn_once("exec lift-game-caps-lock")
 wm.spawn_once("exec kanshi")
 wm.spawn_once("exec wl-paste --watch clipvault store --ignore-pattern '^<meta http-equiv='")
 wm.spawn_once("exec wl-paste --type image --watch clipvault store")

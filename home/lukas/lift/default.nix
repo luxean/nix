@@ -61,7 +61,7 @@ in
 {
   home.packages = [
     kanshi
-    pkgs.river-channel
+    (import ./game-caps-lock.nix { inherit pkgs; })
     screenshot
     unlockKeyring
   ];
@@ -69,19 +69,5 @@ in
   xdg.configFile = {
     "kanshi/config".source = ./kanshi.conf;
     "lift/init.lua".source = ./init.lua;
-    "river/config.rh".source = ./config.rh;
-    "xkb/rules/lift".text = ''
-      ! include %S/evdev
-      ! option = symbols
-        lift:selenite = +lift(selenite):all
-    '';
-    "xkb/symbols/lift".text = ''
-      partial modifier_keys
-      xkb_symbols "selenite" {
-          replace key <DELE> { type = "ONE_LEVEL", [ Home ] };
-          replace key <LSGT> { type = "ONE_LEVEL", [ Shift_L ] };
-          modifier_map Shift { <LSGT> };
-      };
-    '';
   };
 }
