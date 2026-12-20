@@ -5,7 +5,7 @@ input {
                 rules lift
                 layout us,sk
                 variant ,qwerty
-                options caps:super,grp:win_space_toggle,lift:selenite
+                options grp:win_space_toggle,lift:selenite
             }
         }
     }
