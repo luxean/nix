@@ -66,11 +66,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797753559,
-        "narHash": "sha256-N0WlmfQoK9O5V42QF+vRnVU+rFNyyKX2vWHIibKA4hU=",
+        "lastModified": 1797754033,
+        "narHash": "sha256-0EdD8LPM8WWKGlq8+ecR2n2bxxA7PJAhMz21zf/Q2W4=",
         "owner": "luxean",
         "repo": "liftwm",
-        "rev": "2371ed07cd49afcaeb2cb68efb80e4ead9c9dc90",
+        "rev": "5ef075b7224c46807a4c1a838659e5f953b15c03",
         "type": "github"
       },
       "original": {
