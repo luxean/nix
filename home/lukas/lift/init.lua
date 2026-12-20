@@ -26,6 +26,7 @@ wm.config({
     border_inactive = "#6c7086",
 })
 
+wm.spawn_once("dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY && exec lift-unlock-keyring")
 wm.spawn_once("exec lift-game-caps-lock")
 wm.spawn_once("exec kanshi")
 wm.spawn_once("exec wl-paste --watch clipvault store --ignore-pattern '^<meta http-equiv='")
