@@ -3,7 +3,7 @@ local bind, action = wm.bind, wm.action
 
 local function context(key, name)
     wm.context(name)
-    bind("Super+" .. key, action.context(name))
+    bind("Super+" .. key, action.toggle_context(name))
     bind("Super+Shift+" .. key, action.move_to_context(name))
 end
 
