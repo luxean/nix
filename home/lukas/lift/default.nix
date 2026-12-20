@@ -12,6 +12,21 @@ let
     '';
   });
 
+  unlockKeyring = pkgs.writers.writePython3Bin "lift-unlock-keyring" {
+    libraries = [ pkgs.python3Packages.secretstorage ];
+  } ''
+    from secretstorage import Collection, ItemNotFoundException, dbus_init
+
+    bus = dbus_init()
+    try:
+        login = Collection(bus, "/org/freedesktop/secrets/collection/login")
+    except ItemNotFoundException:
+        raise SystemExit(0)
+
+    if login.is_locked():
+        login.unlock()
+  '';
+
   screenshot = pkgs.writeShellApplication {
     name = "lift-screenshot";
     runtimeInputs = [
@@ -48,6 +63,7 @@ in
     kanshi
     pkgs.river-channel
     screenshot
+    unlockKeyring
   ];
 
   xdg.configFile = {
