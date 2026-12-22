@@ -49,8 +49,9 @@ class Keyboard:
 
     def apply(self, keyboard, keymap):
         if self.keymap != keymap:
+            # River resets layout and modifiers without updating the Caps Lock LED.
+            keyboard.capslock_disable()
             keyboard.set_keymap(keymap)
-            # River resets layout and modifier state when replacing a keymap.
             keyboard.set_layout_by_index(self.layout)
             if self.numlock:
                 keyboard.numlock_enable()
