@@ -12,6 +12,7 @@ in
 
   networking.hostName = "selenite";
   services.greetd.enable = false;
+  users.users.lukas.linger = true;
 
   boot.loader.limine.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -50,6 +51,11 @@ in
   };
 
   home-manager.users.lukas = { config, ... }: {
+    imports = [
+      ../../home/lukas/lift
+      ../../home/lukas/music-compressed
+    ];
+
     xdg.enable = true;
     xdg.dataFile."Steam/steamapps".source =
       config.lib.file.mkOutOfStoreSymlink "${steamLibrary}/steamapps";

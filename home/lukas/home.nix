@@ -1,4 +1,4 @@
-{ config, nixpkgs-unstable, pkgs, ... }:
+{ config, lib, nixpkgs-unstable, pkgs, ... }:
 
 let
   footMocha = pkgs.fetchurl {
@@ -17,9 +17,22 @@ let
     rev = "38c08d8eb9ea0d28c8c911a249a08f27ba2151ac";
     hash = "sha256-lITDt1QvL54u6gbJiGixPyP6lk72f3rkiNPDrUg6G8I=";
   };
+
+  spotifyWayland = pkgs.symlinkJoin {
+    name = "spotify-wayland-${pkgs.spotify.version}";
+    paths = [ pkgs.spotify ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    # Spotify can pick XWayland even in a Wayland session when DISPLAY is set.
+    # https://github.com/NixOS/nixpkgs/issues/531950
+    postBuild = ''
+      wrapProgram "$out/bin/spotify" --add-flags --ozone-platform=wayland
+    '';
+    inherit (pkgs.spotify) meta;
+  };
 in
 {
   imports = [
+    ./bump.nix
     ./music.nix
     ./niri
     ./zed
@@ -30,9 +43,50 @@ in
 
   xdg.userDirs = {
     enable = true;
+    desktop = config.home.homeDirectory;
+    documents = config.home.homeDirectory;
     download = "${config.home.homeDirectory}/downloads";
     music = "${config.home.homeDirectory}/music";
   };
+
+  home.activation.setupTrash = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run ${pkgs.writeShellScript "setup-home-trash" ''
+      set -eu
+      home_trash="$1/.trash"
+      xdg_trash="$2/Trash"
+
+      exec 9< "$1"
+      ${pkgs.util-linux}/bin/flock 9
+
+      if [[ -L "$xdg_trash" && $(readlink -- "$xdg_trash") == "$home_trash" && ! -L "$home_trash" ]]; then
+        mkdir -p -m 700 -- "$home_trash"
+        exit 0
+      fi
+
+      home_link=$(readlink -- "$home_trash" || true)
+      if [[ -L "$xdg_trash" || ( -e "$xdg_trash" && ! -d "$xdg_trash" ) ||
+            ( -e "$home_trash" || -L "$home_trash" ) && "$home_link" != "$xdg_trash" && "$home_link" != "$home_trash" ]]; then
+        echo "Cannot relocate trash because $home_trash or $xdg_trash is already in use." >&2
+        exit 1
+      fi
+
+      if [[ -d "$xdg_trash" ]]; then
+        # Stage the new link so the exchange keeps the XDG path available throughout the move.
+        ln -sfnT -- "$home_trash" "$home_trash"
+        if ! mv --exchange --no-copy -T -- "$home_trash" "$xdg_trash"; then
+          ln -sfnT -- "$xdg_trash" "$home_trash"
+          exit 1
+        fi
+      else
+        if [[ -L "$home_trash" ]]; then
+          unlink -- "$home_trash"
+        fi
+        mkdir -p -- "$2"
+        ln -sT -- "$home_trash" "$xdg_trash"
+        mkdir -p -m 700 -- "$home_trash"
+      fi
+    ''} ${lib.escapeShellArgs [ config.home.homeDirectory config.xdg.dataHome ]}
+  '';
 
   fonts.fontconfig.enable = true;
 
@@ -44,6 +98,10 @@ in
   programs.git.enable = true;
   programs.zsh = {
     enable = true;
+    history = {
+      size = 100000;
+      save = 100000;
+    };
     shellAliases.z = "zeditor";
   };
 
@@ -120,6 +178,12 @@ in
     };
   };
 
+  services.syncthing = {
+    enable = true;
+    overrideDevices = false;
+    overrideFolders = false;
+  };
+
   home.packages = with pkgs; [
     brightnessctl
     gh
@@ -128,7 +192,7 @@ in
     nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.codex
     playerctl
     ripgrep
-    spotify
+    spotifyWayland
     fd
     transmission_4-gtk
     vesktop
