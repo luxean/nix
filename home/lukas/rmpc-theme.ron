@@ -1,0 +1,47 @@
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+(
+    layout: Split(
+        direction: Vertical,
+        panes: [
+            (size: "4", borders: "ALL", border_symbols: Rounded, pane: Split(
+                direction: Horizontal,
+                panes: [
+                    (size: "30%", pane: Split(
+                        direction: Vertical,
+                        panes: [
+                            (size: "1", pane: Pane(Property(content: [
+                                (kind: Text("Queue "), style: (fg: "#b4befe", modifiers: "Bold")),
+                                (kind: Transform(Replace(
+                                    content: (kind: Property(Status(Partition))),
+                                    replacements: [(match: "default", replace: (kind: Text("1")))],
+                                ))),
+                                (kind: Text("  ")),
+                                (kind: Property(Status(StateV2()))),
+                            ]))),
+                            (size: "1", pane: Component("elapsed_and_bitrate")),
+                        ],
+                    )),
+                    (size: "40%", pane: Component("header_center")),
+                    (size: "30%", pane: Component("header_right")),
+                ],
+            )),
+            (size: "1", pane: Pane(Tabs)),
+            (size: "100%", pane: Pane(TabContent)),
+            (size: "3", borders: "ALL", border_symbols: Rounded,
+                border_title: [
+                    (kind: Text(" @shortcuts@   P queues  │  Tracks ")),
+                    (kind: Property(Status(QueueLength()))),
+                    (kind: Text("  ·  ")),
+                    (kind: Property(Status(QueueTimeTotal()))),
+                    (kind: Text(" ")),
+                ],
+                pane: Split(direction: Horizontal, panes: [
+                    (size: "10", pane: Component("input_mode")),
+                    (size: "100%", pane: Component("progress_bar")),
+                ]),
+            ),
+        ],
+    ),
+)

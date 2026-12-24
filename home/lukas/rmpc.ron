@@ -2,9 +2,13 @@
 #![enable(unwrap_newtypes)]
 #![enable(unwrap_variant_newtypes)]
 (
+    address: "@socket@",
+    theme: "partitions",
     ignore_leading_the: true,
     keybinds: (
         global: {
+            "P": Partition(),
+            @partitionKeys@
             "8": SwitchToTab("Tracks"),
         },
         queue: {
