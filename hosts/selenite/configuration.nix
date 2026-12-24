@@ -51,7 +51,10 @@ in
   };
 
   home-manager.users.lukas = { config, ... }: {
-    imports = [ ../../home/lukas/lift ];
+    imports = [
+      ../../home/lukas/lift
+      ../../home/lukas/music-compressed
+    ];
 
     xdg.enable = true;
     xdg.dataFile."Steam/steamapps".source =
