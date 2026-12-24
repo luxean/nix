@@ -1,0 +1,13 @@
+input {
+    profiles {
+        touchpad {
+            libinput {
+                natural_scroll true
+            }
+        }
+    }
+
+    rules [
+        type, pointer, name, * Touchpad, touchpad
+    ]
+}

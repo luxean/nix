@@ -61,6 +61,7 @@ in
 {
   home.packages = [
     kanshi
+    pkgs.river-channel
     (import ./game-caps-lock.nix { inherit pkgs; })
     screenshot
     unlockKeyring
@@ -69,5 +70,6 @@ in
   xdg.configFile = {
     "kanshi/config".source = ./kanshi.conf;
     "lift/init.lua".source = ./init.lua;
+    "river/config.rh".source = ./config.rh;
   };
 }
