@@ -1,0 +1,12 @@
+--- a/mpd.cpp
++++ b/mpd.cpp
+@@ -66,2 +66,9 @@ bool CMPD::Connect()
++    const std::string partition = _cfg->Get("partition");
++    if(_connected && !partition.empty() && !mpd_run_switch_partition(_conn, partition.c_str())) {
++        eprintf("Cannot select MPD partition %s: %s", partition.c_str(),
++                mpd_connection_get_error_message(_conn));
++        _connected = false;
++    }
++
+     if(_connected)
+         mpd_run_subscribe(_conn, "mpdas");
