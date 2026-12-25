@@ -169,6 +169,14 @@ in
   programs.yazi = {
     enable = true;
     enableZshIntegration = false;
+    settings = {
+      opener.mpv = [
+        { run = "${lib.getExe pkgs.mpv} -- %s"; desc = "mpv"; orphan = true; }
+      ];
+      open.prepend_rules = [
+        { mime = "video/*"; use = [ "mpv" "play" "reveal" ]; }
+      ];
+    };
     flavors.catppuccin-mocha = "${yaziFlavors}/catppuccin-mocha.yazi";
     theme.flavor = {
       dark = "catppuccin-mocha";
